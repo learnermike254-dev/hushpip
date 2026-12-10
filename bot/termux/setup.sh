@@ -20,10 +20,14 @@ fi
 INTERVAL="${1:-$(grep -E '^RUN_INTERVAL_MINUTES=' .env | cut -d= -f2 | tr -dc '0-9')}"
 INTERVAL="${INTERVAL:-30}"
 if [ "$INTERVAL" -lt 5 ]; then INTERVAL=5; fi
+# cron steps restart every hour/day, so round down to a step that divides it evenly.
 if [ "$INTERVAL" -lt 60 ]; then
-  SCHEDULE="*/$INTERVAL * * * *"
+  for STEP in 30 20 15 12 10 6 5; do [ "$INTERVAL" -ge "$STEP" ] && break; done
+  SCHEDULE="*/$STEP * * * *"
 else
-  SCHEDULE="0 */$((INTERVAL / 60)) * * *"
+  HOURS=$((INTERVAL / 60))
+  for STEP in 24 12 8 6 4 3 2 1; do [ "$HOURS" -ge "$STEP" ] && break; done
+  SCHEDULE="0 */$STEP * * *"
 fi
 
 chmod +x termux/*.sh run.py
