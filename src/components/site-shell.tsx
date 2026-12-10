@@ -8,7 +8,7 @@ import { CategoryTag } from "@/components/editorial";
 export function Brand() {
   return (
     <Link to="/" className="logo" aria-label="HushPip home">
-      <img src="/icon-512.png" alt="" />
+      <img src="/logo.jpg" alt="" />
       <span>
         hush<em>pip</em>
         <span className="pip ml-1 align-middle" />
