@@ -131,8 +131,9 @@ def parse_feed(data: bytes, feed: dict) -> list[FeedItem]:
             source = publisher
             title = re.sub(r"\s+[-–—|]\s+" + re.escape(publisher) + r"$", "", title)
         summary = clean_summary(strip_html(raw))
-        if summary.lower().startswith(title.lower()):
-            summary = summary[len(title):].lstrip(" .:-–—")
+        repeated = re.match(re.escape(title) + r"(?:\s*[.:|–—-]\s*|\s*$)", summary, re.IGNORECASE)
+        if repeated:
+            summary = summary[repeated.end():]
         category = route_category(feed, f"{title} {summary}")
         if not category:
             continue

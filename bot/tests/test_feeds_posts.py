@@ -105,6 +105,20 @@ class FeedParsingTest(unittest.TestCase):
         self.assertEqual(entry.source, "CoinDesk")
         self.assertEqual(entry.summary, "")
 
+    def test_summary_starting_with_headline_words_is_kept(self):
+        feed = b"""<rss version="2.0"><channel><item>
+  <title>Bitcoin rises</title>
+  <link>https://x.example/btc</link>
+  <description>Bitcoin rises sharply after ETF inflows hit a record on Thursday.</description>
+</item><item>
+  <title>Gold slips</title>
+  <link>https://x.example/gold</link>
+  <description>Gold slips: traders book profits ahead of the Fed decision this week.</description>
+</item></channel></rss>"""
+        btc, gold = parse_feed(feed, {"name": "X", "url": "https://x", "category": "Investing"})
+        self.assertEqual(btc.summary, "Bitcoin rises sharply after ETF inflows hit a record on Thursday.")
+        self.assertEqual(gold.summary, "traders book profits ahead of the Fed decision this week.")
+
     def test_feed_without_category_keeps_only_routed_headlines(self):
         feed = dict(CRYPTO_FEED, category=None)
         self.assertEqual([i.category for i in parse_feed(RSS, feed)], ["Pi Network"])
