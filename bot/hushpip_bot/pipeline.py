@@ -77,7 +77,7 @@ class Pipeline:
         self.site_status = site_status
         self.sleep = sleep
         self.clock = clock
-        self._asset_urls: dict[str, str | None] = {}
+        self._image_paths: dict[str, str] | None = None
         self._failed: set[str] = set()
 
     def _read_json(self, path: str):
@@ -194,14 +194,15 @@ class Pipeline:
             return image
         if image not in IMAGE_ALIASES or not self.settings.site_url:
             return None
-        if image not in self._asset_urls:
+        if self._image_paths is None:
             try:
-                asset, _ = self._read_json(f"{self.settings.assets_dir}/{image}.asset.json")
-                url = asset.get("url", "")
-                self._asset_urls[image] = url if url.startswith("https://") else f"{self.settings.site_url}{url}"
+                self._image_paths, _ = self._read_json(self.settings.images_path)
             except Exception:  # noqa: BLE001 - fall back to a text post with link preview
-                self._asset_urls[image] = None
-        return self._asset_urls[image]
+                self._image_paths = {}
+        path = self._image_paths.get(image)
+        if not path:
+            return None
+        return path if path.startswith("https://") else f"{self.settings.site_url}{path}"
 
     def announce(self, *, wait: bool) -> int:
         """Send queued Telegram posts once their article is live (or the wait limit has passed)."""

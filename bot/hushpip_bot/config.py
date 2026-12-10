@@ -49,7 +49,7 @@ class Settings:
     posts_path: str
     categories_path: str
     authors_path: str
-    assets_dir: str
+    images_path: str
     site_url: str
     telegram_bot_token: str
     telegram_chat_id: str
@@ -101,7 +101,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         posts_path=_str("POSTS_PATH", "src/data/posts.json"),
         categories_path=_str("CATEGORIES_PATH", "src/data/categories.json"),
         authors_path=_str("AUTHORS_PATH", "src/data/authors.json"),
-        assets_dir=_str("ASSETS_DIR", "src/assets"),
+        images_path=_str("IMAGES_PATH", "src/data/images.json"),
         site_url=_str("SITE_URL").rstrip("/"),
         telegram_bot_token=_str("TELEGRAM_BOT_TOKEN"),
         telegram_chat_id=_str("TELEGRAM_CHAT_ID"),

@@ -1,11 +1,7 @@
 import postData from "@/data/posts.json";
 import categories from "@/data/categories.json";
 import authors from "@/data/authors.json";
-import bitcoin from "@/assets/bitcoin-market.png.asset.json";
-import city from "@/assets/city.jpg.asset.json";
-import server from "@/assets/server.jpg.asset.json";
-import trading from "@/assets/trading.jpg.asset.json";
-import logo from "@/assets/hushpip-logo.png.asset.json";
+import imageMap from "@/data/images.json";
 export { categories, authors };
 export type Sentiment = "Bullish" | "Bearish" | "Neutral";
 export interface Post {
@@ -28,13 +24,7 @@ export interface Post {
 export const posts: Post[] = [...(postData as Post[])].sort((a, b) =>
   b.publishDate.localeCompare(a.publishDate),
 );
-const images: Record<string, string> = {
-  "bitcoin-market.png": bitcoin.url,
-  "city.jpg": city.url,
-  "server.jpg": server.url,
-  "trading.jpg": trading.url,
-  "hushpip-logo.png": logo.url,
-};
+export const images: Record<string, string> = imageMap;
 export const postImage = (p: Post) => images[p.imageUrl] ?? p.imageUrl;
 export const readingTime = (p: Post) =>
   p.readingTime ?? Math.max(1, Math.ceil(p.content.split(/\s+/).length / 200));

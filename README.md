@@ -52,7 +52,7 @@ temp.write_text(json.dumps(posts, ensure_ascii=False, indent=2))
 temp.replace(path)
 ```
 
-After saving, build and publish. `/post/<slug>` resolves automatically and gets article-specific head metadata and NewsArticle structured data; unknown slugs return 404. Categories, header, and footer all read the same JSON list. Local images use aliases mapped in `src/lib/content.ts`; add images through Lovable Assets rather than committing full-resolution binaries. External HTTPS images receive social image tags; local relative asset URLs are intentionally not used as absolute social image tags.
+After saving, build and publish. `/post/<slug>` resolves automatically and gets article-specific head metadata and NewsArticle structured data; unknown slugs return 404. Categories, header, and footer all read the same JSON list. Local images use aliases mapped in `src/data/images.json` to web-sized files in `public/images/`, so they load on any host (Lovable, Vercel); the newswire bot reads the same map for Telegram photos. The bundled covers are CC0 photos from rawpixel and Wikimedia Commons. External HTTPS images receive social image tags; local relative asset URLs are intentionally not used as absolute social image tags.
 
 ## Content and trust
 
@@ -64,4 +64,4 @@ Pip calculations assume a USD account; USD/JPY takes a conversion rate. Loan cal
 
 The manifest includes 192px and 512px icons derived from the supplied logo. The app's own service worker caches visited same-origin pages on production hosting for basic offline fallback; full offline asset installation is not promised. Theme preference is browser-local. Telegram invites, when configured, are dismissible for the browser session.
 
-Publish directly with Lovable or use the framework's supported hosting adapter when exporting. A static SPA rewrite on Vercel is not appropriate for this SSR project. `.env.example` lists public feed configuration only. The platform manages `.gitignore`; never commit `.env` or copy the archive's environment file into this project.
+Publish directly with Lovable or use the framework's supported hosting adapter when exporting. A static SPA rewrite on Vercel is not appropriate for this SSR project. To host on Vercel, import the repo with the default build command (`npm run build`) and set the environment variable `NITRO_PRESET=vercel`; the build then emits Vercel's Build Output (an SSR function plus static files). Set `LOVABLE_API_KEY` there too if the explainer tool should work outside Lovable. `.env.example` lists public feed configuration only. The platform manages `.gitignore`; never commit `.env` or copy the archive's environment file into this project.

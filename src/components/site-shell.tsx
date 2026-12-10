@@ -4,12 +4,11 @@ import { Search, Sun, Moon, ArrowUpRight, Menu, X, ChevronDown, Send, Rss } from
 import { Button } from "@/components/ui/button";
 import { categories, filterPosts } from "@/lib/content";
 import { siteConfig } from "@/site.config";
-import logo from "@/assets/hushpip-logo.png.asset.json";
 import { CategoryTag } from "@/components/editorial";
 export function Brand() {
   return (
     <Link to="/" className="logo" aria-label="HushPip home">
-      <img src={logo.url} alt="" />
+      <img src="/icon-512.png" alt="" />
       <span>
         hush<em>pip</em>
         <span className="pip ml-1 align-middle" />

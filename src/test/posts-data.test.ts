@@ -4,16 +4,11 @@ import { z } from "zod";
 import postData from "@/data/posts.json";
 import categories from "@/data/categories.json";
 import authors from "@/data/authors.json";
+import images from "@/data/images.json";
 
 // The newswire bot commits straight to posts.json, so this guards every
 // automated append against shapes the article pages cannot render.
-const imageAliases = [
-  "bitcoin-market.png",
-  "city.jpg",
-  "server.jpg",
-  "trading.jpg",
-  "hushpip-logo.png",
-];
+const imageAliases = Object.keys(images) as [string, ...string[]];
 const post = z.object({
   id: z.string().min(1),
   title: z.string().min(1),

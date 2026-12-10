@@ -47,7 +47,6 @@ class PipelineTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.site = self.tmp / "site"
         shutil.copytree(SITE_DIR / "src/data", self.site / "src/data")
-        shutil.copytree(SITE_DIR / "src/assets", self.site / "src/assets")
         self.feeds_file = self.tmp / "feeds.json"
         self.feeds_file.write_text(
             json.dumps(
@@ -146,7 +145,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(telegram.sent), 4)
         slug, url, image = telegram.sent[0]
         self.assertEqual(url, f"https://hushpip.example/post/{slug}")
-        self.assertTrue(image.startswith("https://hushpip.example/__l5e/assets-v1/"))
+        self.assertTrue(image.startswith("https://hushpip.example/images/"))
 
         third = self.pipeline(settings, state, telegram).run()
         self.assertEqual(third.published, [])
