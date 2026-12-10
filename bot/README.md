@@ -4,7 +4,7 @@ Runs on an Android phone in Termux. Every cycle it:
 
 1. reads the RSS/Atom feeds in `feeds.json` and keeps fresh stories (`MAX_ITEM_AGE_HOURS`);
 2. routes each story to a site category, skips anything already published, and turns up to `MAX_POSTS_PER_RUN` of them into HushPip posts (summary, three takeaways, sentiment, image, source link);
-3. commits them to `src/data/posts.json` in the website's GitHub repo, which triggers a new deploy of the site (Vercel or Lovable);
+3. commits them to `src/data/posts.json` in the website's GitHub repo, which triggers a new Vercel deploy of the site;
 4. posts each story to your Telegram channel once its page on `SITE_URL` is live (failed posts are retried next run).
 
 Only standard-library Python is used, so nothing but `python` needs installing.
