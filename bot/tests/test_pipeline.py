@@ -205,6 +205,17 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("editor-added", slugs)
         self.assertEqual(len(slugs), 13)
 
+    def test_stories_pruned_by_retention_are_not_announced(self):
+        settings = self.settings(MAX_NEWS_POSTS="2", TELEGRAM_WAIT_FOR_SITE="false")
+        telegram = FakeTelegram()
+        state = State(self.tmp / "data/state.json")
+        result = self.pipeline(settings, state, telegram).run()
+        newswire = [p["id"] for p in self.posts() if p["id"].startswith("nw-")]
+        self.assertEqual(len(newswire), 2)
+        self.assertEqual(sorted(p["id"] for p in result.published), sorted(newswire))
+        self.assertEqual(len(telegram.sent), 2)
+        self.assertTrue((self.tmp / "data/state.json").exists())
+
     def test_run_lock_blocks_overlap(self):
         lock_path = self.tmp / "data/bot.lock"
         with RunLock(lock_path):

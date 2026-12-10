@@ -125,6 +125,7 @@ class Pipeline:
                     {"post": {k: v for k, v in post.items() if k != "content"}, "queued_at": now.isoformat(), "attempts": 0}
                 )
         self.state.prune(now)
+        self.state.save()  # keep the queue if the phone kills the run while waiting for the site
         result.announced = self.announce(wait=bool(new_posts))
         result.pending_announcements = len(self.state.telegram_queue)
         return result
@@ -177,6 +178,8 @@ class Pipeline:
                 new_posts[:] = [p for p in new_posts if p["slug"] not in taken and p["id"] not in taken]
                 if not new_posts:
                     return
+        kept = {p["id"] for p in merged}
+        new_posts[:] = [p for p in new_posts if p["id"] in kept]  # older than the retention window
         now = self.clock()
         for post in new_posts:
             self.state.mark_seen(post["id"], now)
