@@ -1,0 +1,2 @@
+# HushPip: no authorized advertising sellers are configured.
+# Replace with the exact ads.txt entry supplied by your approved ad network before activating advertisements.

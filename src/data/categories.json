@@ -1,0 +1,8 @@
+[
+ {"name":"Forex","slug":"forex","color":"positive","description":"Currency markets, measured risk, and the mechanics behind every pip."},
+ {"name":"Crypto","slug":"crypto","color":"primary","description":"Digital assets without the noise. Understand Bitcoin, Ethereum, and the risks beneath the headlines."},
+ {"name":"Pi Network","slug":"pi-network","color":"pi","description":"A clear-eyed look at Pi Network, wallet security, and ecosystem developments."},
+ {"name":"Monero Mining","slug":"monero-mining","color":"pi","description":"Privacy, proof of work, and the real economics of mining Monero."},
+ {"name":"Investing","slug":"investing","color":"positive","description":"Long-term thinking, diversified portfolios, and practical investment foundations."},
+ {"name":"Budgeting & Apps","slug":"budgeting-apps","color":"primary","description":"Small money habits, useful tools, and a little more breathing room."}
+]

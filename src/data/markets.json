@@ -1,0 +1,8 @@
+[
+ {"symbol":"EUR/USD","name":"Euro / US Dollar","price":"1.08432","change":"+0.24%","positive":true,"points":[8,10,7,12,10,17,14,18,16,22,20,23]},
+ {"symbol":"GBP/USD","name":"Pound / US Dollar","price":"1.27156","change":"−0.12%","positive":false,"points":[24,22,25,19,21,14,16,12,15,9,11,7]},
+ {"symbol":"BTC","name":"Bitcoin","price":"$97,842.50","change":"+2.81%","positive":true,"points":[3,5,8,6,10,9,14,12,17,15,24,22]},
+ {"symbol":"ETH","name":"Ethereum","price":"$3,421.80","change":"+1.46%","positive":true,"points":[5,8,7,11,9,15,13,18,16,20,19,24]},
+ {"symbol":"XMR","name":"Monero","price":"$218.35","change":"+0.87%","positive":true,"points":[6,9,7,11,9,13,11,17,15,21,18,23]},
+ {"symbol":"PI","name":"Pi Network","price":"$0.4821","change":"−1.32%","positive":false,"points":[23,20,23,17,19,13,16,10,12,6,9,5]}
+]

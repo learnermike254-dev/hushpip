@@ -1,0 +1,5 @@
+[
+ {"id":"broker","name":"Compare your broker","type":"Broker research","description":"Check regulation, spreads, execution policies, and withdrawal fees before opening an account.","url":"https://www.fca.org.uk/consumers/check-investment-firm"},
+ {"id":"exchange","name":"Know your exchange","type":"Exchange research","description":"Understand custody, proof of reserves, fees, and the risks of keeping assets on an exchange.","url":"https://www.investor.gov/introduction-investing/investing-basics/investment-products/crypto-assets"},
+ {"id":"hardware","name":"Secure your assets","type":"Hardware & security","description":"Keep recovery phrases offline and understand hardware wallet security before purchasing.","url":"https://www.ledger.com/academy"}
+]
