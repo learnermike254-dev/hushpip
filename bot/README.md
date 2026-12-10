@@ -4,7 +4,7 @@ Runs on an Android phone in Termux. Every cycle it:
 
 1. reads the RSS/Atom feeds in `feeds.json` and keeps fresh stories (`MAX_ITEM_AGE_HOURS`);
 2. routes each story to a site category, skips anything already published, and turns up to `MAX_POSTS_PER_RUN` of them into HushPip posts (summary, three takeaways, sentiment, image, source link);
-3. commits them to `src/data/posts.json` in the website's GitHub repo, which Lovable syncs and republishes;
+3. commits them to `src/data/posts.json` in the website's GitHub repo, which triggers a new deploy of the site (Vercel or Lovable);
 4. posts each story to your Telegram channel once its page on `SITE_URL` is live (failed posts are retried next run).
 
 Only standard-library Python is used, so nothing but `python` needs installing.
@@ -18,10 +18,10 @@ Only standard-library Python is used, so nothing but `python` needs installing.
 
    ```sh
    pkg install -y git
-   git clone https://github.com/<owner>/<repo>.git hushpip
+   git clone https://github.com/learnermike254-dev/hushpip.git hushpip
    cd hushpip/bot
    bash termux/setup.sh          # first run creates .env
-   nano .env                     # fill GITHUB_*, TELEGRAM_*, SITE_URL
+   nano .env                     # fill GITHUB_TOKEN and TELEGRAM_*
    bash termux/setup.sh          # checks access and installs the schedule
    ```
 
