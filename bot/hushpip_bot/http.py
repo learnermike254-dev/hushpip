@@ -53,7 +53,7 @@ def request(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read(max_bytes)
         except urllib.error.HTTPError as exc:
-            body = exc.read() if exc.fp else b""
+            body = exc.read(65_536) if exc.fp else b""
             if exc.code in RETRYABLE and attempt < retries:
                 delay = _retry_after(exc, attempt)
                 log.debug("Retrying %s %s after HTTP %s in %ss", method, url, exc.code, delay)
