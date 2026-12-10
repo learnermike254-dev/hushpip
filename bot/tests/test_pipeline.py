@@ -215,6 +215,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(sorted(p["id"] for p in result.published), sorted(newswire))
         self.assertEqual(len(telegram.sent), 2)
         self.assertTrue((self.tmp / "data/state.json").exists())
+        self.assertEqual(len(state.seen), 4)  # pruned stories are not picked again next run
 
     def test_run_lock_blocks_overlap(self):
         lock_path = self.tmp / "data/bot.lock"

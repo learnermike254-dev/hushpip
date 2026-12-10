@@ -178,11 +178,11 @@ class Pipeline:
                 new_posts[:] = [p for p in new_posts if p["slug"] not in taken and p["id"] not in taken]
                 if not new_posts:
                     return
-        kept = {p["id"] for p in merged}
-        new_posts[:] = [p for p in new_posts if p["id"] in kept]  # older than the retention window
         now = self.clock()
         for post in new_posts:
             self.state.mark_seen(post["id"], now)
+        kept = {p["id"] for p in merged}
+        new_posts[:] = [p for p in new_posts if p["id"] in kept]  # older than the retention window
         log.info("Published %d stories to %s", len(new_posts), settings.posts_path)
 
     def post_url(self, post: dict) -> str | None:
