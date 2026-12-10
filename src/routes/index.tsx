@@ -55,7 +55,7 @@ function Home() {
               </Link>
             ))}
           </div>
-          <span className="sr-only">Educational sample headlines</span>
+          <span className="sr-only">Latest headlines</span>
         </div>
         <div className="market-bar" aria-label="Illustrative market snapshots">
           {markets.map((m) => (

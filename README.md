@@ -16,6 +16,8 @@ Advertising spaces reserve layout and are labeled. No advertising network is loa
 
 ## Append posts from a Python bot
 
+The newswire bot in `bot/` does this automatically on a schedule from Android Termux and also posts each story to Telegram; see `bot/README.md`. Its posts use the `newswire` author and `nw-` ids, and only those are pruned.
+
 `src/data/posts.json` is an array. Each object has:
 
 | Field                | Format                                                     |

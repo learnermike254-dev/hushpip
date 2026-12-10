@@ -17,10 +17,11 @@ export function SentimentBadge({ sentiment }: { sentiment?: string | undefined }
   ) : null;
 }
 export function StoryMeta({ post, featured = false }: { post: Post; featured?: boolean }) {
+  const author = authors.find((a) => a.id === post.author);
   return (
     <div className="story-meta">
-      <span className="author-avatar">HP</span>
-      <span>{authors.find((a) => a.id === post.author)?.name ?? post.author}</span>
+      <span className="author-avatar">{author?.initials ?? "HP"}</span>
+      <span>{author?.name ?? post.author}</span>
       <span>·</span>
       <span className="inline-flex items-center gap-1">
         <Clock size={11} />

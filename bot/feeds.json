@@ -1,0 +1,40 @@
+{
+  "_comment": "category must match a name in src/data/categories.json. routes send matching headlines to another category; a feed with category null keeps only routed headlines.",
+  "feeds": [
+    {
+      "name": "Cointelegraph",
+      "url": "https://cointelegraph.com/rss",
+      "category": "Crypto",
+      "routes": [
+        { "category": "Pi Network", "keywords": ["Pi Network", "Pi Coin", "Pi Core Team"] },
+        { "category": "Monero Mining", "keywords": ["Monero", "XMR"] }
+      ]
+    },
+    {
+      "name": "Decrypt",
+      "url": "https://decrypt.co/feed",
+      "category": "Crypto",
+      "routes": [
+        { "category": "Pi Network", "keywords": ["Pi Network", "Pi Coin", "Pi Core Team"] },
+        { "category": "Monero Mining", "keywords": ["Monero", "XMR"] }
+      ]
+    },
+    { "name": "FXStreet", "url": "https://www.fxstreet.com/rss/news", "category": "Forex" },
+    { "name": "ForexLive", "url": "https://www.forexlive.com/feed/news", "category": "Forex" },
+    { "name": "MarketWatch", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "Investing" },
+    { "name": "CNBC Investing", "url": "https://www.cnbc.com/id/15839069/device/rss/rss.html", "category": "Investing" },
+    { "name": "NerdWallet", "url": "https://www.nerdwallet.com/blog/feed/", "category": "Budgeting & Apps" },
+    {
+      "name": "Google News: Pi Network",
+      "url": "https://news.google.com/rss/search?q=%22Pi+Network%22&hl=en-US&gl=US&ceid=US:en",
+      "category": "Pi Network",
+      "enabled": false
+    },
+    {
+      "name": "Google News: Monero",
+      "url": "https://news.google.com/rss/search?q=Monero+XMR+mining&hl=en-US&gl=US&ceid=US:en",
+      "category": "Monero Mining",
+      "enabled": false
+    }
+  ]
+}

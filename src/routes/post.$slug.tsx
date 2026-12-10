@@ -184,7 +184,7 @@ function ArticlePage() {
         </Button>
       </div>
       <section className="flex gap-4 py-8">
-        <span className="author-avatar shrink-0">HP</span>
+        <span className="author-avatar shrink-0">{author?.initials ?? "HP"}</span>
         <div>
           <h3 className="font-medium font-display">{author?.name ?? p.author}</h3>
           <p className="text-xs text-muted-foreground leading-relaxed mt-2">{author?.bio}</p>
