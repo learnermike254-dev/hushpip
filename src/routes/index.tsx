@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { posts, categories, postImage, filterPosts, categoryFor } from "@/lib/content";
+import { posts, categories, authors, postImage, filterPosts, categoryFor } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
 import {
   ArticleCard,
@@ -132,7 +132,17 @@ function Home() {
                 </div>
                 <h3>{p.title}</h3>
                 <span className="wire-date">
-                  NOV {new Date(p.publishDate).getUTCDate()} · EDITORIAL
+                  {new Date(p.publishDate)
+                    .toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      timeZone: "UTC",
+                    })
+                    .toUpperCase()}{" "}
+                  ·{" "}
+                  {(authors.find((a) => a.id === p.author)?.name ?? p.author)
+                    .replace(/^HushPip /, "")
+                    .toUpperCase()}
                 </span>
               </Link>
             ))}
