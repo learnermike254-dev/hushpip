@@ -91,9 +91,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   Subscribe <Send size={13} />
                 </a>
               ) : (
-                <a href="/rss.xml">
+                <Link to="/feed">
                   Subscribe <ArrowUpRight size={13} />
-                </a>
+                </Link>
               )}
             </Button>
             <Button
@@ -207,9 +207,9 @@ function Footer() {
               <br />
               Independent perspectives on markets and the money decisions that matter.
             </p>
-            <a href="/rss.xml" className="inline-flex items-center gap-2 text-primary mt-4 text-xs">
+            <Link to="/feed" className="inline-flex items-center gap-2 text-primary mt-4 text-xs">
               <Rss size={13} /> Follow the feed
-            </a>
+            </Link>
             <div className="flex flex-wrap gap-4 mt-4">
               {Object.entries(siteConfig.socials)
                 .filter(([, url]) => url)

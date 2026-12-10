@@ -69,7 +69,7 @@ export function Newsletter() {
       </p>
       <Button asChild className="w-full mt-5">
         <a
-          href={siteConfig.socials.telegram || "/rss.xml"}
+          href={siteConfig.socials.telegram || "/feed"}
           target={siteConfig.socials.telegram ? "_blank" : undefined}
           rel={siteConfig.socials.telegram ? "noopener noreferrer" : undefined}
         >
@@ -77,7 +77,7 @@ export function Newsletter() {
         </a>
       </Button>
       <Button asChild variant="outline" className="w-full mt-3">
-        <a href="/rss.xml">
+        <a href="/feed">
           <Rss size={14} /> Read the feed in your reader
         </a>
       </Button>
