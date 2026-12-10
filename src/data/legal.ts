@@ -31,11 +31,7 @@ We welcome questions about clarity, attribution, and accuracy. Our Contact page 
 This policy describes the current HushPip site. The publisher should review it whenever new services are enabled. This sample edition does not have accounts, payments, a contact-submission system, or an email mailing-list database. Reading an article or using a calculator does not send the figures entered to a HushPip server.
 
 ## Visitor analytics
-Page visits, time on page, page speed, errors, and clicks are recorded for every visitor. No consent banner is currently installed. Lovable’s analytics uses no cookies, stores nothing on your device, does not keep IP addresses, and does not identify visitors.
-
-It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and clicks on links and buttons. Detailed data is kept for 90 days and daily summaries for a year. This site does not send additional custom analytics events.
-
-Lovable collects this data for us. [Lovable’s privacy policy](https://lovable.dev/privacy) explains how it handles it.
+HushPip does not run visitor analytics or advertising trackers and sets no cookies. The site is hosted on Vercel, which processes the network requests needed to deliver pages and keeps standard server logs. [Vercel’s privacy policy](https://vercel.com/legal/privacy-policy) explains how it handles them.
 
 ## Preferences and offline caching
 Your light or dark appearance choice is stored in your browser’s local storage until you clear it. If a Telegram invitation is enabled, its dismissal is saved in session storage for the current browser session. These are interface preferences, not advertising identifiers.
@@ -43,7 +39,7 @@ Your light or dark appearance choice is stored in your browser’s local storage
 On a published site, our own service worker may cache same-origin pages for offline use. The browser manages this cache; you can clear it in your site settings. Calculator values and article searches are held in the current page’s memory and are not saved by HushPip.
 
 ## Fonts and images
-Fonts load from Google Fonts. Your browser contacts Google to request font files, which exposes ordinary request information such as your IP address and browser details to that service. [Google’s privacy policy](https://policies.google.com/privacy) describes its practices. Images are served through Lovable’s asset hosting infrastructure. Hosting providers process network requests needed to deliver the site.
+Fonts load from Google Fonts. Your browser contacts Google to request font files, which exposes ordinary request information such as your IP address and browser details to that service. [Google’s privacy policy](https://policies.google.com/privacy) describes its practices. Site images are served from our own hosting; news briefs may show images loaded directly from the publication they summarise.
 
 ## External links and sharing
 When you open a partner resource or share a story through X, Telegram, WhatsApp, or LinkedIn, your browser contacts that service. Its own privacy policy applies. HushPip does not receive your social login details. Copying a story link uses your browser’s clipboard permission and does not transmit the clipboard contents to us.

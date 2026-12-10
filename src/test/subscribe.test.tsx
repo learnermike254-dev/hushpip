@@ -17,7 +17,7 @@ describe("Subscribe call to action", () => {
   it("keeps the public feed available as the secondary route", () => {
     render(<Newsletter />);
     const feed = screen.getByRole("link", { name: /read the feed/i });
-    expect(feed.getAttribute("href")).toBe("/rss.xml");
+    expect(feed.getAttribute("href")).toBe("/feed");
     expect(feed).not.toHaveAttribute("target");
   });
 });
